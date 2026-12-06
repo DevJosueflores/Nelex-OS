@@ -76,9 +76,11 @@ Pasta própria no menu, com ferramentas para testar **a sua própria rede Wi-Fi,
 
 ## 📥 Baixar a ISO
 
-A ISO tem cerca de 3 GB.
+**A única ISO para baixar aqui é a do Nelex OS** — não há opção de baixar a ISO do Zorin neste repositório.
 
-### Opção 1 — ISO pronta (recomendado)
+A ISO do Nelex OS tem cerca de 3 GB e já vem com tudo: tema branco, Brave, sem jogos e com a Área de Pentest.
+
+### ISO pronta (recomendado)
 
 1. Abra a aba **Actions** deste repositório
 2. Clique no workflow **Build Nelex OS ISO**
@@ -86,7 +88,9 @@ A ISO tem cerca de 3 GB.
 4. Baixe o artefato **NelexOS-ISO**
 5. O arquivo dentro é a ISO do Nelex OS (`Nelex-OS.iso`), pronta para gravar no pendrive
 
-### Opção 2 — Gerar a ISO no seu PC com Ubuntu
+> Se preferir gerar a ISO no seu PC, siga a Opção 2 abaixo — ela também gera **só a ISO do Nelex OS** (`Nelex-OS.iso`), nada de baixar outra ISO.
+
+### Opção 2 — Gerar a ISO do Nelex OS no seu PC com Ubuntu
 
 1. Instale o Ubuntu 24.04 no seu PC
 2. Instale as ferramentas de build:
@@ -114,16 +118,16 @@ A ISO tem cerca de 3 GB.
 5. Reinicie o PC, entre na BIOS/UEFI e escolha boot pelo pendrive
 6. Vai aparecer a tela branca com a logo Nelex OS, e depois a área de trabalho
 
-## 🔧 Como a ISO é montada
+## 🔧 Como a ISO do Nelex OS é montada
 
-O script `build/build-zorin.sh` faz um **remaster da ISO oficial do Zorin OS 18 Core** — ou seja, parte do sistema pronto e comprovado do Zorin, em vez de montar tudo do zero:
+A ISO do Nelex OS é montada a partir da base do Zorin OS 18 Core, que fica só dentro do processo de build — **não é uma opção de download para quem vai instalar**. O resultado final é sempre só a ISO do Nelex OS (`Nelex-OS.iso`):
 
-1. Baixa a ISO oficial `Zorin-OS-18-Core-64-bit-r3.iso` (3,5 GB) do espelho https://distro.ibiblio.org/zorinos/18/ (reserva: https://mirrors.kernel.org/zorinos-isos/18/) e confere o SHA256 oficial
-2. Extrai a ISO e descompacta o `casper/filesystem.squashfs`
+1. O script `build/build-zorin.sh` parte da base do Zorin OS 18 Core, já pronta e comprovada, em vez de montar tudo do zero
+2. Extrai a base e descompacta o `casper/filesystem.squashfs`
 3. Dentro do sistema: instala o Brave (navegador padrão), as ferramentas da Área de Pentest e remove Firefox, jogos e LibreOffice — é isso que leva a ISO de 3,5 GB para cerca de 3 GB
 4. Aplica o branding Nelex OS: papel de parede, tema claro, Plymouth branco com a logo e boot silencioso estilo Windows
 5. Recria o initrd (para o Plymouth novo aparecer no boot) e o squashfs (xz)
-6. Remonta a ISO híbrida BIOS+UEFI com `xorriso`, reaproveitando os arquivos de boot originais do Zorin
+6. Remonta a ISO híbrida BIOS+UEFI com `xorriso`, reaproveitando os arquivos de boot originais da base
 
 ## 📁 Estrutura do repositório
 
