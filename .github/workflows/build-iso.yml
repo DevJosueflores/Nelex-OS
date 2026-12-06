@@ -24,7 +24,13 @@ jobs:
             fedora:45 bash -c '
               set -e
               dnf -y update
-              dnf install -y livecd-tools lorax git fedora-kickstarts || dnf install -y livecd-tools lorax git spin-kickstarts
+              dnf install -y livecd-tools lorax git
+              # Os arquivos base do Fedora (fedora-live-base.ks, fedora-kde.ks)
+              # não vêm mais como pacote RPM no Fedora 45 — baixar do git oficial
+              git clone --depth 1 https://pagure.io/fedora-kickstarts.git /tmp/fedora-kickstarts
+              mkdir -p /usr/share/spin-kickstarts
+              cp /tmp/fedora-kickstarts/*.ks /usr/share/spin-kickstarts/ || true
+              ls /usr/share/spin-kickstarts/ | head
               livecd-creator --config=kickstart/fedora-nelex.ks --fslabel=Nelex-OS --tmpdir=/tmp
               cp /tmp/*.iso /workspace/ || cp /tmp/livecd/*.iso /workspace/ || true
               ls -lh /workspace/*.iso
