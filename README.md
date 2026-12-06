@@ -1,7 +1,7 @@
 # Nelex OS
 
 <p align="center">
-  <img src="branding/nelex-os-logo.jpg" alt="Nelex OS" width="520">
+  <img src="branding/nelex-os-logo-v2.jpg" alt="Nelex OS" width="520">
 </p>
 
 <p align="center">
@@ -21,7 +21,7 @@
 ## 👀 Visual
 
 <p align="center">
-  <img src="branding/boot-screen.jpg" alt="Tela de boot do Nelex OS" width="800">
+  <img src="branding/boot-screen-v2.jpg" alt="Tela de boot do Nelex OS" width="800">
 </p>
 
 <p align="center"><em>Tela de boot: branca, com a logo Nelex OS em destaque no centro.</em></p>
