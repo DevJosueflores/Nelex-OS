@@ -24,7 +24,7 @@ jobs:
             fedora:45 bash -c '
               set -e
               dnf -y update
-              dnf install -y livecd-tools spin-kickstarts git lorax
+              dnf install -y livecd-tools lorax git fedora-kickstarts || dnf install -y livecd-tools lorax git spin-kickstarts
               livecd-creator --config=kickstart/fedora-nelex.ks --fslabel=Nelex-OS --tmpdir=/tmp
               cp /tmp/*.iso /workspace/ || cp /tmp/livecd/*.iso /workspace/ || true
               ls -lh /workspace/*.iso
