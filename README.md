@@ -26,6 +26,20 @@
 
 <p align="center"><em>Tela de boot: branca, com a logo Nelex OS em destaque no centro.</em></p>
 
+### 🖥️ Área de trabalho
+
+<p align="center">
+  <img src="desktop/nelex-os-desktop-brave.jpg" alt="Área de trabalho do Nelex OS com o Brave" width="800">
+</p>
+
+<p align="center"><em>Área de trabalho com o Brave aberto — prévia de como o sistema fica instalado.</em></p>
+
+<p align="center">
+  <img src="desktop/nelex-os-desktop-menu.jpg" alt="Menu do Nelex OS com Área de Pentest" width="800">
+</p>
+
+<p align="center"><em>Menu inicial, com Brave, Arquivos, Terminal e a Área de Pentest — prévia.</em></p>
+
 - **Layout:** exatamente o Fedora 45 KDE Plasma, só refinado para mais luxuoso
 - **Tema:** claro, branco puro `#FFFFFF`, texto preto `#111111`
 - **Acento:** preto e prata, seguindo as trilhas de circuito da logo
