@@ -1,0 +1,36 @@
+name: Build Nelex OS ISO
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'kickstart/**'
+      - 'plymouth/**'
+      - 'branding/**'
+      - 'wallpaper/**'
+  workflow_dispatch:
+
+jobs:
+  build-iso:
+    runs-on: ubuntu-latest
+    container:
+      image: fedora:45
+      options: --privileged
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install build tools
+        run: |
+          dnf install -y livecd-tools spin-kickstarts git lorax
+
+      - name: Build ISO
+        run: |
+          livecd-creator --config=kickstart/fedora-nelex.ks --fslabel=Nelex-OS --tmpdir=/tmp
+
+      - name: Upload ISO
+        uses: actions/upload-artifact@v4
+        with:
+          name: NelexOS-ISO
+          path: /tmp/*.iso
+          if-no-files-found: error
