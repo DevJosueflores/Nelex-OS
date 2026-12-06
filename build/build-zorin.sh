@@ -118,6 +118,10 @@ mount --bind /dev "$SQUASH_ROOT/dev" || true
 mount -t proc proc "$SQUASH_ROOT/proc" || true
 mount -t sysfs sysfs "$SQUASH_ROOT/sys" || true
 mount --bind /run "$SQUASH_ROOT/run" || true
+# O resolv.conf do runner é um link simbólico e o do squashfs pode apontar
+# para o mesmo arquivo — remover o destino antes de copiar, senão o cp
+# falha com "are the same file" e derruba o build inteiro.
+rm -f "$SQUASH_ROOT/etc/resolv.conf"
 cp /etc/resolv.conf "$SQUASH_ROOT/etc/resolv.conf"
 
 cleanup_mounts() {
