@@ -1,13 +1,19 @@
 name: Build Nelex OS ISO
 
+# Build da ISO do Nelex OS a partir da base Zorin OS 18 (Ubuntu 24.04 LTS).
+# O build usa debootstrap + os PPAs oficiais do Zorin OS (sem GUI, sem Cubic)
+# e gera uma ISO híbrida BIOS+UEFI com grub-mkrescue.
+# Artefato: NelexOS-ISO (arquivo Nelex-OS.iso, ~3 GB).
+
 on:
   push:
     branches: [main]
     paths:
-      - 'kickstart/**'
-      - 'plymouth/**'
+      - 'build/**'
       - 'branding/**'
       - 'wallpaper/**'
+      - 'plymouth/**'
+      - '.github/workflows/build-iso.yml'
   workflow_dispatch:
 
 jobs:
@@ -17,29 +23,20 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Build ISO inside Fedora container
+      - name: Install host build tools
         run: |
-          docker run --privileged --rm \
-            -v "$PWD:/workspace" -w /workspace \
-            fedora:45 bash -c '
-              set -e
-              dnf -y update
-              dnf install -y livecd-tools lorax git
-              # Os arquivos base do Fedora (fedora-live-base.ks, fedora-kde.ks)
-              # não vêm mais como pacote RPM no Fedora 45 — baixar do git oficial
-              # (sem --depth 1: o servidor Pagure não suporta clone raso)
-              git clone https://pagure.io/fedora-kickstarts.git /tmp/fedora-kickstarts
-              mkdir -p /usr/share/spin-kickstarts
-              cp /tmp/fedora-kickstarts/*.ks /usr/share/spin-kickstarts/ || true
-              ls /usr/share/spin-kickstarts/ | head
-              livecd-creator --config=kickstart/fedora-nelex.ks --fslabel=Nelex-OS --tmpdir=/tmp
-              cp /tmp/*.iso /workspace/ || cp /tmp/livecd/*.iso /workspace/ || true
-              ls -lh /workspace/*.iso
-            '
+          sudo apt-get update
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y \
+            debootstrap squashfs-tools xorriso \
+            grub-pc-bin grub-efi-amd64-bin mtools dosfstools \
+            imagemagick python3
+
+      - name: Build Nelex OS ISO (Zorin base)
+        run: sudo ./build/build-zorin.sh
 
       - name: Upload ISO
         uses: actions/upload-artifact@v4
         with:
           name: NelexOS-ISO
-          path: "*.iso"
+          path: "Nelex-OS.iso"
           if-no-files-found: error
