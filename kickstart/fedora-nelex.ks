@@ -62,7 +62,7 @@ brave-browser
 dolphin
 konsole
 kate
-# Área de Pentest / Wi-Fi — estilo Wifislax, só para testar a PRÓPRIA rede, com autorização
+# Área de Pentest / Wi-Fi — só para testar a PRÓPRIA rede, com autorização
 # Wi-Fi
 aircrack-ng
 reaver
