@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=Nelex OS
+Description=Tela de boot branca com a logo Nelex OS em destaque
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/nelex-os
+ScriptFile=/usr/share/plymouth/themes/nelex-os/nelex-os.script
