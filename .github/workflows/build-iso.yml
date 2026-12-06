@@ -13,24 +13,26 @@ on:
 jobs:
   build-iso:
     runs-on: ubuntu-latest
-    container:
-      image: fedora:45
-      options: --privileged
     steps:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Install build tools
+      - name: Build ISO inside Fedora container
         run: |
-          dnf install -y livecd-tools spin-kickstarts git lorax
-
-      - name: Build ISO
-        run: |
-          livecd-creator --config=kickstart/fedora-nelex.ks --fslabel=Nelex-OS --tmpdir=/tmp
+          docker run --privileged --rm \
+            -v "$PWD:/workspace" -w /workspace \
+            fedora:45 bash -c '
+              set -e
+              dnf -y update
+              dnf install -y livecd-tools spin-kickstarts git lorax
+              livecd-creator --config=kickstart/fedora-nelex.ks --fslabel=Nelex-OS --tmpdir=/tmp
+              cp /tmp/*.iso /workspace/ || cp /tmp/livecd/*.iso /workspace/ || true
+              ls -lh /workspace/*.iso
+            '
 
       - name: Upload ISO
         uses: actions/upload-artifact@v4
         with:
           name: NelexOS-ISO
-          path: /tmp/*.iso
+          path: "*.iso"
           if-no-files-found: error
