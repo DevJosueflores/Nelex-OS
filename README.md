@@ -92,8 +92,7 @@ A ISO tem cerca de 3 GB.
 2. Instale as ferramentas de build:
    ```bash
    sudo apt-get update
-   sudo apt-get install -y debootstrap squashfs-tools xorriso \
-     grub-pc-bin grub-efi-amd64-bin mtools dosfstools imagemagick python3
+   sudo apt-get install -y curl xorriso squashfs-tools imagemagick python3
    ```
 3. Baixe este repositório:
    ```bash
@@ -117,14 +116,14 @@ A ISO tem cerca de 3 GB.
 
 ## 🔧 Como a ISO é montada
 
-O script `build/build-zorin.sh` monta a ISO do zero, sem baixar a ISO pronta do Zorin:
+O script `build/build-zorin.sh` faz um **remaster da ISO oficial do Zorin OS 18 Core** — ou seja, parte do sistema pronto e comprovado do Zorin, em vez de montar tudo do zero:
 
-1. `debootstrap` cria um Ubuntu 24.04 (noble) mínimo
-2. Adiciona os repositórios oficiais do Zorin OS (PPAs `zorinos/stable`, `patches`, `apps` e `drivers`)
-3. Instala o desktop do Zorin OS (`zorin-os-desktop`), o Brave e as ferramentas da Área de Pentest
-4. Remove Firefox, jogos e LibreOffice, para a ISO ficar leve (~3 GB)
-5. Aplica o branding Nelex OS: papel de parede, tema claro e Plymouth branco com a logo
-6. Compacta tudo em squashfs (xz) e gera a ISO híbrida BIOS+UEFI com `grub-mkrescue`
+1. Baixa a ISO oficial `Zorin-OS-18-Core-64-bit-r3.iso` (3,5 GB) do espelho https://distro.ibiblio.org/zorinos/18/ (reserva: https://mirrors.kernel.org/zorinos-isos/18/) e confere o SHA256 oficial
+2. Extrai a ISO e descompacta o `casper/filesystem.squashfs`
+3. Dentro do sistema: instala o Brave (navegador padrão), as ferramentas da Área de Pentest e remove Firefox, jogos e LibreOffice — é isso que leva a ISO de 3,5 GB para cerca de 3 GB
+4. Aplica o branding Nelex OS: papel de parede, tema claro, Plymouth branco com a logo e boot silencioso estilo Windows
+5. Recria o initrd (para o Plymouth novo aparecer no boot) e o squashfs (xz)
+6. Remonta a ISO híbrida BIOS+UEFI com `xorriso`, reaproveitando os arquivos de boot originais do Zorin
 
 ## 📁 Estrutura do repositório
 
