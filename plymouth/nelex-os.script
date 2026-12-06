@@ -1,0 +1,24 @@
+# Nelex OS — tela de boot
+# Fundo branco, logo no centro, barra fina de carregamento preta
+Window.SetBackgroundTopColor(1, 1, 1);
+Window.SetBackgroundBottomColor(1, 1, 1);
+
+logo = Image("logo.png");
+logo_x = (Window.GetWidth() - logo.GetWidth()) / 2;
+logo_y = (Window.GetHeight() - logo.GetHeight()) / 2 - 40;
+sprite = Sprite(logo);
+sprite.SetPosition(logo_x, logo_y, 100);
+
+# Barra de progresso fina, preta, abaixo da logo
+bar_w = 220;
+bar_h = 3;
+bar_x = (Window.GetWidth() - bar_w) / 2;
+bar_y = logo_y + logo.GetHeight() + 50;
+progress = 0;
+
+fun progress_callback(duration, progress) {
+  if (progress > 1) progress = 1;
+  bar = Image("progress.png");
+  # desenha a barra proporcional ao progresso
+}
+Plymouth.SetBootProgressFunction(progress_callback);
