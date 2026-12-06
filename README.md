@@ -5,15 +5,17 @@
 </p>
 
 <p align="center">
-  <strong>Sistema operacional leve, bonito e luxuoso, baseado no Fedora 45 KDE Plasma.</strong><br>
+  <strong>Sistema operacional leve, bonito e luxuoso, baseado no Zorin OS 18 (Ubuntu 24.04 LTS).</strong><br>
   Tema claro, boot limpo estilo Windows, navegador Brave e área de pentest Wi-Fi.
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Base-Fedora_45_KDE-51A2DA?style=flat-square">
+  <img src="https://img.shields.io/badge/Base-Zorin_OS_18-15A6F0?style=flat-square">
+  <img src="https://img.shields.io/badge/Ubuntu-24.04_LTS-E95420?style=flat-square">
   <img src="https://img.shields.io/badge/Tema-Claro_Luxuoso-white?style=flat-square">
   <img src="https://img.shields.io/badge/Navegador-Brave-FB542B?style=flat-square">
   <img src="https://img.shields.io/badge/Boot-Branco_com_logo-111111?style=flat-square">
+  <img src="https://img.shields.io/badge/ISO-%7E3_GB-2E7D32?style=flat-square">
 </p>
 
 ---
@@ -40,10 +42,10 @@
 
 <p align="center"><em>Menu inicial, com Brave, Arquivos, Terminal e a Área de Pentest — prévia.</em></p>
 
-- **Layout:** exatamente o Fedora 45 KDE Plasma, só refinado para mais luxuoso
+- **Layout:** Zorin OS 18, visual parecido com o Windows, só refinado para mais luxuoso
 - **Tema:** claro, branco puro `#FFFFFF`, texto preto `#111111`
 - **Acento:** preto e prata, seguindo as trilhas de circuito da logo
-- **Janelas:** Breeze Light, cantos arredondados leves, sombra suave
+- **Janelas:** cantos arredondados leves, sombra suave
 - **Papel de parede:** branco, com a logo Nelex OS
 
 ## ⚡ Inicialização
@@ -74,55 +76,73 @@ Pasta própria no menu, com ferramentas para testar **a sua própria rede Wi-Fi,
 
 ## 📥 Baixar a ISO
 
+A ISO tem cerca de 3 GB.
+
 ### Opção 1 — ISO pronta (recomendado)
 
 1. Abra a aba **Actions** deste repositório
 2. Clique no workflow **Build Nelex OS ISO**
 3. Clique na última execução com sucesso
 4. Baixe o artefato **NelexOS-ISO**
-5. O arquivo dentro é a ISO do Nelex OS, pronta para gravar no pendrive
+5. O arquivo dentro é a ISO do Nelex OS (`Nelex-OS.iso`), pronta para gravar no pendrive
 
-### Opção 2 — Gerar a ISO no seu PC com Fedora
+### Opção 2 — Gerar a ISO no seu PC com Ubuntu
 
-1. Instale o Fedora 45 no seu PC
+1. Instale o Ubuntu 24.04 no seu PC
 2. Instale as ferramentas de build:
    ```bash
-   sudo dnf install -y livecd-tools spin-kickstarts git
+   sudo apt-get update
+   sudo apt-get install -y debootstrap squashfs-tools xorriso \
+     grub-pc-bin grub-efi-amd64-bin mtools dosfstools imagemagick python3
    ```
 3. Baixe este repositório:
    ```bash
    git clone https://github.com/DevJosueflores/Nelex-OS.git
    cd Nelex-OS
    ```
-4. Gere a ISO:
+4. Gere a ISO (precisa de root, demora de 20 a 40 minutos):
    ```bash
-   sudo livecd-creator --config=kickstart/fedora-nelex.ks --fslabel=Nelex-OS
+   sudo ./build/build-zorin.sh
    ```
-5. A ISO sai em `/tmp/Nelex-OS.iso`
+5. A ISO sai como `Nelex-OS.iso`, na raiz do repositório
 
 ## 💾 Criar o pendrive bootável
 
 1. Baixe a ISO (Opção 1 ou Opção 2 acima)
-2. Use o **Fedora Media Writer** ou o **Balena Etcher**
+2. Use o **Balena Etcher** ou o **Rufus**
 3. Selecione a ISO e o pendrive (mínimo 8 GB)
 4. Grave e espere terminar
 5. Reinicie o PC, entre na BIOS/UEFI e escolha boot pelo pendrive
 6. Vai aparecer a tela branca com a logo Nelex OS, e depois a área de trabalho
 
+## 🔧 Como a ISO é montada
+
+O script `build/build-zorin.sh` monta a ISO do zero, sem baixar a ISO pronta do Zorin:
+
+1. `debootstrap` cria um Ubuntu 24.04 (noble) mínimo
+2. Adiciona os repositórios oficiais do Zorin OS (PPAs `zorinos/stable`, `patches`, `apps` e `drivers`)
+3. Instala o desktop do Zorin OS (`zorin-os-desktop`), o Brave e as ferramentas da Área de Pentest
+4. Remove Firefox, jogos e LibreOffice, para a ISO ficar leve (~3 GB)
+5. Aplica o branding Nelex OS: papel de parede, tema claro e Plymouth branco com a logo
+6. Compacta tudo em squashfs (xz) e gera a ISO híbrida BIOS+UEFI com `grub-mkrescue`
+
 ## 📁 Estrutura do repositório
 
 ```
 Nelex-OS/
+├── build/
+│   └── build-zorin.sh         # Script que monta a ISO (Zorin OS 18)
 ├── branding/
-│   ├── nelex-os-logo.jpg      # Logo oficial
-│   └── boot-screen.jpg        # Tela de boot
+│   ├── nelex-os-logo-v2.jpg   # Logo oficial
+│   └── boot-screen-v2.jpg     # Tela de boot
 ├── wallpaper/
-│   └── nelex-os-wallpaper.jpg # Papel de parede oficial
+│   └── nelex-os-wallpaper-v2.jpg # Papel de parede oficial
 ├── plymouth/
 │   ├── nelex-os.plymouth      # Tema de boot
 │   └── nelex-os.script        # Script do boot branco
-├── kickstart/
-│   └── fedora-nelex.ks        # Receita da ISO
+├── desktop/
+│   ├── nelex-os-desktop-brave.jpg # Prévia da área de trabalho
+│   └── nelex-os-desktop-menu.jpg  # Prévia do menu
 ├── .github/workflows/
 │   └── build-iso.yml          # Build automático da ISO
 └── README.md
