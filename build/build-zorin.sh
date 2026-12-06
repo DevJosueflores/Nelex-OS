@@ -125,10 +125,14 @@ rm -f "$SQUASH_ROOT/etc/resolv.conf"
 cp /etc/resolv.conf "$SQUASH_ROOT/etc/resolv.conf"
 
 cleanup_mounts() {
-  umount "$SQUASH_ROOT/run" 2>/dev/null || true
-  umount "$SQUASH_ROOT/dev" 2>/dev/null || true
-  umount "$SQUASH_ROOT/proc" 2>/dev/null || true
-  umount "$SQUASH_ROOT/sys" 2>/dev/null || true
+  # Desmontagem preguiçosa (-l): o umount normal falha quando o ponto ainda
+  # está ocupado, e aí o rm -rf final quebra com "Operation not permitted"
+  # nos arquivos de /sys. O -l solta o ponto na hora e limpa quando desocupa.
+  umount -l "$SQUASH_ROOT/run" 2>/dev/null || true
+  umount -l "$SQUASH_ROOT/dev" 2>/dev/null || true
+  umount -l "$SQUASH_ROOT/proc" 2>/dev/null || true
+  umount -l "$SQUASH_ROOT/sys" 2>/dev/null || true
+  sleep 2
 }
 trap cleanup_mounts EXIT
 
@@ -386,5 +390,14 @@ echo "Para gravar no pendrive: Balena Etcher ou Rufus, pendrive de 8 GB ou mais.
 # Limpeza
 # ---------------------------------------------------------------------------
 echo "==> Limpando arquivos temporários..."
-rm -rf "$BUILD_DIR"
+cleanup_mounts
+# Garantir que nenhum ponto continua montado antes do rm — se ainda estiver
+# montado, o rm quebra com "Operation not permitted" em /sys.
+for m in run dev proc sys; do
+  if mountpoint -q "$SQUASH_ROOT/$m" 2>/dev/null; then
+    umount -lf "$SQUASH_ROOT/$m" 2>/dev/null || true
+  fi
+done
+sleep 1
+rm -rf "$BUILD_DIR" || { echo "AVISO: não consegui limpar $BUILD_DIR por completo (arquivos montados), seguindo sem falhar o build."; }
 echo "OK — Nelex OS pronto: $ISO_PATH"
