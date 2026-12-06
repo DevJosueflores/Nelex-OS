@@ -1,8 +1,10 @@
 name: Build Nelex OS ISO
 
-# Build da ISO do Nelex OS a partir da base Zorin OS 18 (Ubuntu 24.04 LTS).
-# O build usa debootstrap + os PPAs oficiais do Zorin OS (sem GUI, sem Cubic)
-# e gera uma ISO híbrida BIOS+UEFI com grub-mkrescue.
+# Build da ISO do Nelex OS por REMASTER da ISO oficial do Zorin OS 18 Core.
+# O script baixa a ISO oficial de um espelho (ibiblio, reserva kernel.org),
+# confere o SHA256 oficial, extrai, customiza no chroot (Brave, Área de
+# Pentest, branding Nelex OS) e remonta a ISO com os arquivos de boot
+# ORIGINAIS do Zorin — nada de boot inventado, nada de debootstrap.
 # Artefato: NelexOS-ISO (arquivo Nelex-OS.iso, ~3 GB).
 
 on:
@@ -23,15 +25,22 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Free disk space
+        # O remaster precisa de espaço: ISO 3,5 GB + extração + squashfs
+        # descompactado (~9 GB) + novo squashfs + ISO final.
+        run: |
+          sudo rm -rf /usr/share/dotnet /opt/hostedtoolcache /usr/local/lib/android \
+            /opt/ghc /usr/share/swift 2>/dev/null || true
+          sudo apt-get clean
+          df -h .
+
       - name: Install host build tools
         run: |
           sudo apt-get update
           sudo DEBIAN_FRONTEND=noninteractive apt-get install -y \
-            debootstrap squashfs-tools xorriso \
-            grub-pc-bin grub-efi-amd64-bin mtools dosfstools \
-            imagemagick python3
+            curl xorriso squashfs-tools imagemagick python3
 
-      - name: Build Nelex OS ISO (Zorin base)
+      - name: Build Nelex OS ISO (remaster Zorin 18 Core)
         run: sudo ./build/build-zorin.sh
 
       - name: Upload ISO
