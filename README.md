@@ -2,7 +2,7 @@
 
 ## Download
 
-**[Baixar a ISO do Nelex OS (Release v1.0.0)](https://github.com/DevJosueflores/Nelex-OS/releases/tag/v1.0.0)** — a ISO vai em duas partes (limite de 2 GB por arquivo do GitHub); as instruções para juntar as partes estão na página da release.
+**[Baixar a ISO do Nelex OS (Release v1.0.0)](https://github.com/DevJosueflores/Nelex-OS/releases/tag/v1.0.0)** — a ISO vai em três arquivos (limite de 2 GB por arquivo do GitHub); as instruções para juntar as partes estão na página da release.
 
 <p align="center">
   <img src="branding/nelex-os-logo-v2.jpg" alt="Nelex OS" width="520">
