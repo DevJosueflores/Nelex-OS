@@ -22,6 +22,14 @@
   <img src="https://img.shields.io/badge/ISO-%7E3_GB-2E7D32?style=flat-square">
 </p>
 
+## 🌍 In English
+
+**Nelex OS** is a remaster of **Zorin OS 18 Core** (Ubuntu 24.04 LTS) with its own visual identity: a clean light theme, a white boot screen with the Nelex logo, **Brave** as the default browser, and a built-in **Wi-Fi pentest toolset**. The ISO is built automatically by GitHub Actions from the build script in this repository.
+
+📥 **Download:** [Nelex OS v1.0.0](https://github.com/DevJosueflores/Nelex-OS/releases/tag/v1.0.0) — the ISO ships in parts (GitHub's 2 GB per-file limit); the release page explains how to join them and verify the checksum.
+
+The full documentation below is in Portuguese. Contributions, testing reports and translations are very welcome!
+
 ---
 
 ## 👀 Visual
