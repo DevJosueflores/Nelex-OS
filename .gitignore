@@ -1,0 +1,9 @@
+# Build working directory and generated ISO images (build/build-zorin.sh)
+.build/
+*.iso
+
+# OS and editor junk
+.DS_Store
+*~
+.idea/
+.vscode/
