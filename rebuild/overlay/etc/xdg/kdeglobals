@@ -1,0 +1,11 @@
+# Nelex OS: tema claro em todo o sistema (Breeze Light).
+[KDE]
+LookAndFeelPackage=org.kde.breeze.desktop
+
+[General]
+ColorScheme=BreezeLight
+Name=Breeze Light
+font=Noto Sans,10,-1,5,50,0,0,0,0,0
+
+[Icons]
+Theme=breeze

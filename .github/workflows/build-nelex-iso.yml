@@ -1,0 +1,115 @@
+# Build the Nelex OS live ISO (rebuild scaffold) on GitHub Actions.
+# The scaffold lives in rebuild/ on this branch; this workflow file is
+# pushed to the repository root .github/workflows/ (GitHub requirement).
+# NOTE: workflow_dispatch only works once this file is on the default
+# branch; on the rebuild branch the push trigger below is what runs it.
+name: Build Nelex OS ISO
+
+on:
+  push:
+    branches: [rebuild]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: nelex-iso-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build-iso:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Free disk space
+        continue-on-error: true
+        run: |
+          df -h /
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc \
+            /usr/local/share/boost /opt/hostedtoolcache/CodeQL || true
+          docker image prune -af || true
+          df -h /
+
+      - name: Build ISO in Fedora 45 container (livemedia-creator --no-virt)
+        run: |
+          set -euxo pipefail
+          docker pull fedora:45
+          docker run --privileged --rm \
+            -v "$GITHUB_WORKSPACE:/work" -w /work \
+            fedora:45 bash -euxo pipefail -c '
+              dnf install -y lorax lorax-lmc-novirt pykickstart python3 \
+                tar gzip xorriso squashfs-tools file findutils
+              cd rebuild
+              scripts/build.sh --no-virt --accept-brave-repo
+              ls -lh out/
+              ISO="$(find out -name "*.iso" | head -1)"
+              test -n "$ISO"
+              (cd out && sha256sum "$(basename "$ISO")" | tee SHA256SUMS)
+              # --- ISO structure / branding inspection (report only) ---
+              {
+                echo "== ISO file =="
+                ls -l "$ISO"
+                file "$ISO" || true
+                echo "== ISO tree (top levels) =="
+                xorriso -indev "$ISO" -find / -maxdepth 3 -exec lsdl 2>/dev/null | head -100 || true
+                echo "== grub.cfg (branding grep) =="
+                xorriso -osirrox on -indev "$ISO" -extract /boot/grub2/grub.cfg /tmp/grub.cfg 2>/dev/null \
+                  || xorriso -osirrox on -indev "$ISO" -extract /EFI/BOOT/grub.cfg /tmp/grub.cfg 2>/dev/null || true
+                grep -iE "nelex|fedora|zorin|menuentry" /tmp/grub.cfg 2>/dev/null | head -30 || true
+                echo "== squashfs contents (branding grep) =="
+                if xorriso -osirrox on -indev "$ISO" -extract /LiveOS/squashfs.img /tmp/squashfs.img 2>/dev/null; then
+                  unsquashfs -l /tmp/squashfs.img > /tmp/squashfs-list.txt 2>/dev/null || true
+                  grep -E "plymouth/themes/nelex|share/nelex|os-release|brave-browser|nelex-pentest|wallpapers/Nelex" \
+                    /tmp/squashfs-list.txt | head -60 || true
+                  echo "squashfs entries: $(wc -l < /tmp/squashfs-list.txt)"
+                else
+                  echo "LiveOS/squashfs.img not found in ISO"
+                fi
+              } | tee out/inspection.txt || true
+            '
+
+      - name: Report ISO size
+        if: success()
+        run: |
+          ISO="$(find rebuild/out -name '*.iso' | head -1)"
+          SIZE="$(stat -c %s "$ISO")"
+          echo "ISO: $ISO"
+          echo "ISO size: $SIZE bytes"
+          {
+            echo "## Nelex OS ISO build"
+            echo "- File: \`$(basename "$ISO")\`"
+            echo "- Size: $SIZE bytes (ceiling 2000000000)"
+            echo "- SHA256: \`$(cut -d' ' -f1 rebuild/out/SHA256SUMS)\`"
+          } >> "$GITHUB_STEP_SUMMARY"
+          if [ "$SIZE" -gt 2000000000 ]; then
+            echo "::warning::ISO exceeds the 2 GB project ceiling ($SIZE bytes)"
+          fi
+
+      - name: Upload ISO artifact
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: NelexOS-45.0-x86_64-ISO
+          path: |
+            rebuild/out/*.iso
+            rebuild/out/SHA256SUMS
+          compression-level: 0
+          retention-days: 14
+          if-no-files-found: error
+
+      - name: Upload build logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: nelex-build-logs
+          path: |
+            rebuild/out/*.log
+            rebuild/out/anaconda/*.log
+            rebuild/out/inspection.txt
+            rebuild/build/nelex-os.ks
+          retention-days: 14
+          if-no-files-found: ignore

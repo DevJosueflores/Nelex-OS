@@ -1,0 +1,9 @@
+[KDE]
+LookAndFeelPackage=org.kde.breeze.desktop
+
+[General]
+ColorScheme=BreezeLight
+Name=Breeze Light
+
+[Icons]
+Theme=breeze

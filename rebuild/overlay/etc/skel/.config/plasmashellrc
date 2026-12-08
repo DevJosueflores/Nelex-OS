@@ -1,0 +1,9 @@
+# Floating bottom panel, ~56px, as in the reference image.
+# Panel ids are assigned by Plasma; verify against a reference session.
+[PlasmaViews][Panel 2]
+floating=1
+panelVisibility=0
+thickness=56
+
+[PlasmaViews][Panel 2][Defaults]
+thickness=56

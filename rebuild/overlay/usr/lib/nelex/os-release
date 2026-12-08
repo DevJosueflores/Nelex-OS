@@ -1,0 +1,13 @@
+NAME="Nelex OS"
+VERSION="45.0"
+ID=nelex
+ID_LIKE="fedora"
+VERSION_ID=45
+PLATFORM_ID="platform:f45"
+PRETTY_NAME="Nelex OS 45.0"
+ANSI_COLOR="0;30"
+LOGO=nelex-logo
+HOME_URL="https://nelexos.org/"
+DOCUMENTATION_URL="https://nelexos.org/docs"
+SUPPORT_URL="https://nelexos.org/community"
+BUG_REPORT_URL="https://nelexos.org/community"
