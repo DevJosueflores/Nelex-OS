@@ -1,13 +1,13 @@
 # Nelex OS — kickstart da imagem live instalável (reconstrução do zero)
 # Base: Fedora 45 x86_64 (pacotes oficiais) + KDE Plasma claro + identidade Nelex.
-# Este arquivo é um TEMPLATE: scripts/build.sh substitui __NELEX_OVERLAY_B64__
-# pelo overlay (tar.gz em base64) e grava build/nelex-os.ks. Não buildar o .tmpl direto.
+# Este arquivo é um TEMPLATE: scripts/build.sh substitui o placeholder
+# do overlay (tar.gz em base64) e grava build/nelex-os.ks. Não buildar o .tmpl direto.
 #
 # Teto de projeto: ISO <= 2,0 GB (ver docs/ARCHITECTURE.md secao 5).
 
 #version=RHEL9
-# Instalacao grafica a partir do live (Anaconda Web UI via anaconda-live)
-graphical
+# Sem modo de display no kickstart: livemedia-creator recusa text/cmdline/graphical.
+# O instalador grafico do live vem do anaconda-live.
 
 # Idioma/teclado: referencia visual em ingles; pt_BR incluido nos locales.
 lang en_US.UTF-8
@@ -23,7 +23,7 @@ repo --name=fedora --mirrorlist="https://mirrors.fedoraproject.org/mirrorlist?re
 repo --name=updates --mirrorlist="https://mirrors.fedoraproject.org/mirrorlist?repo=updates-released-f45&arch=x86_64"
 # Brave: fora dos repos do Fedora; repo RPM oficial da Brave (decisao pendente,
 # build exige --accept-brave-repo). gpgcheck e aplicado pelo Anaconda/dnf.
-repo --name=brave-browser --baseurl="https://brave-browser-rpm-release.s3.brave.com/x86_64" --gpgkey="https://brave-browser-rpm-release.s3.brave.com/brave-core.asc" --install
+repo --name=brave-browser --baseurl="https://brave-browser-rpm-release.s3.brave.com/x86_64" --install
 
 # Boot silencioso no sistema instalado: sem textos rolando, so a logo (Plymouth)
 bootloader --location=mbr --append="quiet splash loglevel=3 systemd.show_status=false rd.udev.log_level=3 vt.global_cursor_default=0"

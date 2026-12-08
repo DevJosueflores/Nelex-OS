@@ -68,7 +68,7 @@ import os, sys
 template, rendered = sys.argv[1], sys.argv[2]
 text = open(template).read()
 open(rendered, "w").write(
-    text.replace("__NELEX_OVERLAY_B64__", os.environ["NELEX_OVERLAY_B64"]))
+    text.replace("__NELEX_OVERLAY_B64__", os.environ["NELEX_OVERLAY_B64"], 1))
 PYEOF
 unset NELEX_OVERLAY_B64
 if grep -q '__NELEX_OVERLAY_B64__' "$RENDERED"; then
