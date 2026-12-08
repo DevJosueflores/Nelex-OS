@@ -174,6 +174,9 @@ if [ "$KERNEL_ARGS_OK" -eq 1 ]; then
 fi
 livemedia-creator "${LMC_ARGS[@]}" 
 
+if [ -f "$OUT_DIR/images/boot.iso" ]; then
+  mv "$OUT_DIR/images/boot.iso" "$OUT_DIR/NelexOS-45.0-x86_64.iso"
+fi
 echo "Build finished. Artifacts in $OUT_DIR (not published)."
 ls -lh "$OUT_DIR"
 ISO="$(find "$OUT_DIR" -name '*.iso' | head -1)"

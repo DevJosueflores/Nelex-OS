@@ -41,7 +41,7 @@ zerombr
 clearpart --all
 part / --fstype="ext4" --size=8192
 
-%packages --excludedocs --instLangs=en:pt_BR
+%packages --excludedocs --excludeWeakdeps
 @core
 @kde-desktop
 kernel
@@ -60,11 +60,40 @@ dolphin
 konsole
 systemsettings
 brave-browser
+# Essenciais que viriam como weak deps (recommends) e precisam ficar
+plasma-nm
+bluedevil
+powerdevil
+xdg-desktop-portal-kde
+pipewire
+wireplumber
+NetworkManager-wifi
+google-noto-sans-fonts
+glibc-langpack-en
+glibc-langpack-pt
+# Firmware essencial explicito (kernel recomenda o metapacote linux-firmware)
+amd-gpu-firmware
+intel-gpu-firmware
+atheros-firmware
+brcmfmac-firmware
+mt7xxx-firmware
+realtek-firmware
+intel-audio-firmware
+amd-ucode-firmware
+microcode_ctl
 # Enxugar para o teto de 2 GB: sem segundo navegador, sem suite office, sem SDDM
 -firefox
 -libreoffice*
 -sddm
 -sddm-kcm
+-glibc-all-langpacks
+-linux-firmware
+-nvidia-gpu-firmware
+-intel-npu-firmware
+-qcom-wwan-firmware
+-nxpwireless-firmware
+-tiwilink-firmware
+-cirrus-audio-firmware
 %end
 
 %post --erroronfail
