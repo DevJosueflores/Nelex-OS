@@ -1,6 +1,9 @@
-# Build working directory and generated ISO images (build/build-zorin.sh)
+# Build outputs and generated ISO images
 .build/
+build/
+out/
 *.iso
+__pycache__/
 
 # OS and editor junk
 .DS_Store

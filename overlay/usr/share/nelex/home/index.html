@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nelex OS — Home</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Noto Sans", "DejaVu Sans", sans-serif;
+    background: #f7f8fa url("../branding/wallpaper.png") center/cover no-repeat fixed;
+    color: #16181d; min-height: 100vh;
+    display: flex; flex-direction: column; align-items: center;
+  }
+  header { margin-top: 9vh; text-align: center; }
+  header img { width: 340px; max-width: 70vw; }
+  h1 { font-size: 3.4rem; letter-spacing: .35em; font-weight: 700; margin-top: .4em; }
+  .sub { color: #5a6068; margin-top: .6em; font-size: 1.05rem; }
+  form.search { margin-top: 2.2em; width: min(640px, 86vw); }
+  form.search input {
+    width: 100%; padding: .95em 1.3em; font-size: 1rem;
+    border: 1px solid #d4d8de; border-radius: 999px; background: #fff;
+    box-shadow: 0 6px 24px rgba(20,24,32,.08); outline: none;
+  }
+  form.search input:focus { border-color: #9aa3ae; }
+  .cards {
+    margin-top: 2.6em; display: flex; gap: 1.2em; flex-wrap: wrap;
+    justify-content: center; padding: 0 1em;
+  }
+  .card {
+    width: 220px; padding: 1.6em 1.2em; text-align: center;
+    background: rgba(255,255,255,.92); border: 1px solid #e1e5ea;
+    border-radius: 18px; text-decoration: none; color: inherit;
+    box-shadow: 0 8px 28px rgba(20,24,32,.07);
+  }
+  .card:hover { border-color: #b9c1ca; }
+  .card .icon { font-size: 1.9rem; display: block; margin-bottom: .45em; }
+  .card h2 { font-size: 1.12rem; margin-bottom: .3em; }
+  .card p { color: #5a6068; font-size: .92rem; }
+  footer { margin-top: auto; padding: 2em 1em 1.4em; color: #8a919a; font-size: .85rem; text-align: center; }
+  footer a { color: #8a919a; }
+</style>
+</head>
+<body>
+  <header>
+    <img src="../branding/logo.png" alt="Nelex OS logo">
+    <h1>NELEX OS</h1>
+    <p class="sub">Welcome to Nelex OS 45.0 &bull; KDE Plasma Edition</p>
+  </header>
+
+  <form class="search" action="https://search.brave.com/search" method="get">
+    <input type="search" name="q" placeholder="Search the web or enter address…" autofocus>
+  </form>
+
+  <nav class="cards">
+    <!-- TODO: point to https://nelexos.org/... once the domain is confirmed. -->
+    <a class="card" href="#documentation">
+      <span class="icon">&#128214;</span>
+      <h2>Documentation</h2>
+      <p>Guides &amp; Help</p>
+    </a>
+    <a class="card" href="#downloads">
+      <span class="icon">&#11015;</span>
+      <h2>Downloads</h2>
+      <p>Get Updates &amp; ISO</p>
+    </a>
+    <a class="card" href="#community">
+      <span class="icon">&#128101;</span>
+      <h2>Community</h2>
+      <p>Forums &amp; Support</p>
+    </a>
+    <!-- Pentest Lab opens ~/Pentest on the desktop; a local page cannot link
+         to a per-user path, so this stays an anchor until a launcher exists. -->
+    <a class="card" href="#pentest-lab">
+      <span class="icon">&#128737;</span>
+      <h2>Pentest Lab</h2>
+      <p>Security Testing Area</p>
+    </a>
+  </nav>
+
+  <footer>
+    Nelex OS &bull; Powered by KDE Plasma &bull; Version 45.0
+    &bull; <a href="#settings">Settings</a> &bull; <a href="#privacy">Privacy</a>
+    &bull; <a href="#about">About</a>
+  </footer>
+</body>
+</html>

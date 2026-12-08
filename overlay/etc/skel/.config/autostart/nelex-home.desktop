@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Nelex Home
+Comment=Open Brave on the local Nelex OS home page
+Exec=brave-browser --start-maximized file:///usr/share/nelex/home/index.html
+Icon=brave-browser
+Terminal=false
+X-GNOME-Autostart-enabled=true
+OnlyShowIn=KDE;

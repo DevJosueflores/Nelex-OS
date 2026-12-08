@@ -1,0 +1,141 @@
+# Nelex OS — kickstart da imagem live instalável (reconstrução do zero)
+# Base x86_64 com pacotes oficiais + KDE Plasma claro + identidade Nelex.
+# Este arquivo é um TEMPLATE: scripts/build.sh substitui o placeholder
+# do overlay (tar.gz em base64) e grava build/nelex-os.ks. Não buildar o .tmpl direto.
+#
+# Teto de projeto: ISO <= 2,0 GB (ver docs/ARCHITECTURE.md secao 5).
+
+#version=RHEL9
+# Sem modo de display no kickstart: livemedia-creator recusa text/cmdline/graphical.
+# O instalador grafico do live vem do anaconda-live.
+
+# Idioma/teclado: referencia visual em ingles; pt_BR incluido nos locales.
+lang en_US.UTF-8
+keyboard --vckeymap=us --xlayouts='us','br'
+timezone America/Sao_Paulo --utc
+
+# Rede: DHCP, hostname do produto
+network --bootproto=dhcp --device=link --activate --hostname=nelex
+
+# Repositorios oficiais da base da imagem
+url --mirrorlist="https://mirrors.fedoraproject.org/mirrorlist?repo=fedora-45&arch=x86_64"
+repo --name=fedora --mirrorlist="https://mirrors.fedoraproject.org/mirrorlist?repo=fedora-45&arch=x86_64"
+repo --name=updates --mirrorlist="https://mirrors.fedoraproject.org/mirrorlist?repo=updates-released-f45&arch=x86_64"
+# Brave: repo RPM oficial da Brave (decisao pendente,
+# build exige --accept-brave-repo). gpgcheck e aplicado pelo Anaconda/dnf.
+repo --name=brave-browser --baseurl="https://brave-browser-rpm-release.s3.brave.com/x86_64" --install
+
+# Boot silencioso no sistema instalado: sem textos rolando, so a logo (Plymouth)
+bootloader --location=mbr --append="quiet splash loglevel=3 systemd.show_status=false rd.udev.log_level=3 vt.global_cursor_default=0"
+
+# Root travado; usuario live e criado pelo livesys-scripts, usuario final pelo Anaconda
+rootpw --lock
+selinux --enforcing
+firewall --enabled --service=mdns
+
+# Servicos: login grafico KDE + rede. Nada alem do necessario (boot rapido).
+services --enabled="plasmalogin,NetworkManager" --disabled="sshd,dnf-makecache.timer"
+
+# Particao raiz da imagem live (o tamanho nao e o tamanho da ISO; squashfs comprime)
+zerombr
+clearpart --all
+part / --fstype="ext4" --size=8192
+
+%packages --excludedocs --excludeWeakdeps
+@core
+@kde-desktop
+kernel
+grub2-efi-x64
+grub2-efi-x64-cdboot
+grub2-pc
+shim-x64
+efibootmgr
+plymouth
+dracut-live
+livesys-scripts
+anaconda-live
+fedora-release-kde-desktop
+plasma-login-manager
+dolphin
+konsole
+systemsettings
+brave-browser
+# Essenciais que viriam como weak deps (recommends) e precisam ficar
+plasma-nm
+bluedevil
+powerdevil
+xdg-desktop-portal-kde
+pipewire
+wireplumber
+NetworkManager-wifi
+google-noto-sans-fonts
+glibc-langpack-en
+glibc-langpack-pt
+# Firmware essencial explicito (kernel recomenda o metapacote linux-firmware)
+amd-gpu-firmware
+intel-gpu-firmware
+atheros-firmware
+brcmfmac-firmware
+mt7xxx-firmware
+realtek-firmware
+intel-audio-firmware
+amd-ucode-firmware
+microcode_ctl
+# Enxugar para o teto de 2 GB: sem segundo navegador, sem suite office, sem SDDM
+-firefox
+-libreoffice*
+-sddm
+-sddm-kcm
+-glibc-all-langpacks
+-linux-firmware
+-nvidia-gpu-firmware
+-intel-npu-firmware
+-qcom-wwan-firmware
+-nxpwireless-firmware
+-tiwilink-firmware
+-cirrus-audio-firmware
+%end
+
+%post --erroronfail
+set -eu
+# --- Identidade Nelex: overlay embutido pelo build (fonte: overlay/ no repo)
+cat > /tmp/nelex-overlay.tar.gz.b64 <<'NELEX_OVERLAY_EOF'
+__NELEX_OVERLAY_B64__
+NELEX_OVERLAY_EOF
+base64 -d /tmp/nelex-overlay.tar.gz.b64 | tar -xzf - -C /
+rm -f /tmp/nelex-overlay.tar.gz.b64
+
+# os-release do produto (transitorio ate existir pacote nelex-release)
+cp -f /usr/lib/nelex/os-release /etc/os-release
+
+# Plymouth: tema branco com logo, e regenera initramfs para a logo valer no boot
+plymouth-set-default-theme nelex || true
+dracut -f --regenerate-all || true
+
+# Login grafico e alvo padrao
+systemctl set-default graphical.target
+systemctl enable plasmalogin.service NetworkManager.service || true
+
+# Sessao live: usuario live + autologin KDE
+systemctl enable livesys.service livesys-late.service || true
+if [ -f /etc/sysconfig/livesys ]; then
+  sed -i 's/^livesys_session=.*/livesys_session="kde"/' /etc/sysconfig/livesys
+  grep -q '^livesys_session=' /etc/sysconfig/livesys || echo 'livesys_session="kde"' >> /etc/sysconfig/livesys
+else
+  mkdir -p /etc/sysconfig
+  echo 'livesys_session="kde"' > /etc/sysconfig/livesys
+fi
+
+# Diretorios vazios do overlay nao sobrevivem ao git; recriar aqui
+mkdir -p /etc/skel/Desktop/Documents /etc/skel/Desktop/Pentest \
+         /etc/skel/Documents /etc/skel/Pentest
+chmod 755 /usr/bin/nelex-pentest 2>/dev/null || true
+
+# Atalhos da area de trabalho precisam ser executaveis/confiaveis no KDE
+chmod 755 /etc/skel/Desktop 2>/dev/null || true
+chmod 644 /etc/skel/Desktop/README.txt 2>/dev/null || true
+
+# Sem tela de boas-vindas competindo com a home do Nelex
+rm -f /etc/xdg/autostart/org.kde.plasma-welcome.desktop \
+      /etc/xdg/autostart/plasma-welcome.desktop 2>/dev/null || true
+%end

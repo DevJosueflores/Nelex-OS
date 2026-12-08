@@ -1,0 +1,12 @@
+{
+  "KPlugin": {
+    "Id": "Nelex",
+    "Name": "Nelex Circuits",
+    "Description": "Light circuit wallpaper of Nelex OS",
+    "Authors": [
+      {
+        "Name": "Nelex OS"
+      }
+    ]
+  }
+}
