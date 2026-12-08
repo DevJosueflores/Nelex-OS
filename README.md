@@ -1,5 +1,9 @@
 # Nelex OS 45.0
 
+<p align="center">
+  <img src="branding/nelex-os-logo-v2.jpg" alt="Identidade visual do Nelex OS" width="420">
+</p>
+
 Sistema operacional leve, claro e com identidade própria. O Nelex OS abre com
 uma tela branca e a logo Nelex, chega a uma área de trabalho clara com Brave
 na página inicial do Nelex e mantém uma área de pentest visível, com
@@ -7,19 +11,59 @@ ferramentas instaladas sob demanda para preservar o tamanho da ISO.
 
 > **Estado atual: build de teste.** A ISO do Nelex OS 45.0 foi gerada com
 > sucesso, mas ainda **não foi validada em boot real**. Não trate este build
-> como release estável.
+> como release estável e teste primeiro pelo pendrive, sem instalar.
 
-## Download de teste
+## Baixar e testar a ISO 45.0
 
-- **Build:** [Nelex OS 45.0 — página do build](https://github.com/DevJosueflores/Nelex-OS/actions/runs/48116229106)
+### Informações do build
+
+- **Página do build:** [Nelex OS 45.0](https://github.com/DevJosueflores/Nelex-OS/actions/runs/48116229106)
 - **Artefato:** `NelexOS-45.0-x86_64-ISO`
 - **Disponibilidade do artefato:** até 22 de dezembro de 2026
 - **Arquivo da ISO:** `NelexOS-45.0-x86_64.iso`
-- **Tamanho:** 2.057.545.728 bytes (2,06 GB)
+- **Tamanho:** 2.057.545.728 bytes (**2,06 GB / 1,92 GiB**)
+- **SHA256:** `6551cfe7a5cf160859978bb848df4b5364c2b1c806b98d57c53e708fac622afb`
 
-Baixe o artefato na página do build, extraia a ISO e grave-a em um pendrive
-bootável para testar. O próximo marco é confirmar em hardware real a tela
-branca com a logo, a área de trabalho clara, o Brave e a área de pentest.
+### O que você precisa
+
+- Um computador x86_64 para testar.
+- Um pendrive de pelo menos 4 GB. **Todos os dados do pendrive serão
+  apagados durante a gravação**, então faça backup antes.
+- O [balenaEtcher](https://etcher.balena.io/) ou outra ferramenta de gravação
+  de ISO bootável.
+
+### Passo a passo
+
+1. Abra a [página do build do Nelex OS 45.0](https://github.com/DevJosueflores/Nelex-OS/actions/runs/48116229106).
+2. Na seção **Artifacts**, baixe `NelexOS-45.0-x86_64-ISO`.
+3. Extraia o arquivo baixado. Dentro dele devem estar
+   `NelexOS-45.0-x86_64.iso` e `SHA256SUMS`.
+4. Opcional, mas recomendado: confira o SHA256 da ISO e compare com o valor
+   acima.
+   - Linux/macOS: `sha256sum NelexOS-45.0-x86_64.iso`
+   - Windows PowerShell: `Get-FileHash .\NelexOS-45.0-x86_64.iso -Algorithm SHA256`
+5. Abra o balenaEtcher e clique em **Flash from file**.
+6. Selecione `NelexOS-45.0-x86_64.iso`.
+7. Clique em **Select target** e escolha o pendrive correto. Confira a
+   capacidade e o nome do dispositivo para não apagar outro disco.
+8. Clique em **Flash!** e aguarde a gravação e a validação terminarem.
+9. Ejete o pendrive com segurança, conecte-o ao computador de teste e
+   reinicie.
+10. Abra o menu de boot do computador — a tecla varia por fabricante, como
+    F12, F11, F8, Esc ou Del — e selecione o pendrive.
+11. No menu do Nelex, escolha **Start Nelex OS 45** para testar sem instalar.
+12. Confirme a tela branca com a logo, a área de trabalho clara, o Brave e a
+    área **Pentest Lab**.
+
+### Instalar depois do teste
+
+Só instale depois que o teste pelo pendrive funcionar no seu hardware e após
+fazer backup dos arquivos importantes. Na sessão de teste, abra o instalador
+pelo launcher e siga as etapas na tela. Preste atenção especial à seleção do
+disco: uma instalação pode apagar o sistema e os dados existentes.
+
+Como este ainda é um build de teste sem boot validado, o caminho recomendado
+é testar primeiro em um computador ou disco que possa ser apagado.
 
 ## O que está no Nelex OS 45.0
 
@@ -35,11 +79,14 @@ branca com a logo, a área de trabalho clara, o Brave e a área de pentest.
 
 ```text
 .github/workflows/   build da ISO no GitHub Actions
+branding/            imagens de identidade do Nelex OS
+desktop/             imagens da área de trabalho
 docs/                arquitetura, visual, pentest, fontes e plano de testes
 kickstart/           definição da imagem
 overlay/             identidade Nelex aplicada ao sistema
 packaging/           metapacotes opcionais da área de pentest
 scripts/             build, validação e geração de assets
+wallpaper/           papéis de parede do Nelex OS
 ```
 
 ## Validação local
@@ -63,19 +110,58 @@ installed on demand to keep the ISO lean.
 
 > **Current status: test build.** The Nelex OS 45.0 ISO was built
 > successfully, but it has **not yet been validated in a real boot test**. Do
-> not treat this build as a stable release.
+> not treat this build as a stable release; test it from USB before installing.
 
-## Test download
+## Download and test the 45.0 ISO
 
-- **Build:** [Nelex OS 45.0 — build page](https://github.com/DevJosueflores/Nelex-OS/actions/runs/48116229106)
+### Build information
+
+- **Build page:** [Nelex OS 45.0](https://github.com/DevJosueflores/Nelex-OS/actions/runs/48116229106)
 - **Artifact:** `NelexOS-45.0-x86_64-ISO`
 - **Artifact availability:** until December 22, 2026
 - **ISO file:** `NelexOS-45.0-x86_64.iso`
-- **Size:** 2,057,545,728 bytes (2.06 GB)
+- **Size:** 2,057,545,728 bytes (**2.06 GB / 1.92 GiB**)
+- **SHA256:** `6551cfe7a5cf160859978bb848df4b5364c2b1c806b98d57c53e708fac622afb`
 
-Download the artifact from the build page, extract the ISO, and write it to a
-bootable USB drive for testing. The next milestone is confirming the white
-logo screen, clear desktop, Brave, and pentest area on real hardware.
+### What you need
+
+- An x86_64 computer for testing.
+- A USB drive of at least 4 GB. **All data on the USB drive will be erased
+  while flashing**, so back it up first.
+- [balenaEtcher](https://etcher.balena.io/) or another bootable ISO flashing
+  tool.
+
+### Step by step
+
+1. Open the [Nelex OS 45.0 build page](https://github.com/DevJosueflores/Nelex-OS/actions/runs/48116229106).
+2. Under **Artifacts**, download `NelexOS-45.0-x86_64-ISO`.
+3. Extract the downloaded file. It should contain
+   `NelexOS-45.0-x86_64.iso` and `SHA256SUMS`.
+4. Optional but recommended: verify the ISO SHA256 against the value above.
+   - Linux/macOS: `sha256sum NelexOS-45.0-x86_64.iso`
+   - Windows PowerShell: `Get-FileHash .\NelexOS-45.0-x86_64.iso -Algorithm SHA256`
+5. Open balenaEtcher and click **Flash from file**.
+6. Select `NelexOS-45.0-x86_64.iso`.
+7. Click **Select target** and choose the correct USB drive. Check its name
+   and capacity so you do not erase another disk.
+8. Click **Flash!** and wait for writing and validation to finish.
+9. Safely eject the USB drive, connect it to the test computer, and restart.
+10. Open the computer boot menu — the key varies by manufacturer, such as
+    F12, F11, F8, Esc, or Del — and select the USB drive.
+11. In the Nelex menu, choose **Start Nelex OS 45** to test without
+    installing.
+12. Confirm the white logo screen, clear desktop, Brave, and **Pentest Lab**
+    area.
+
+### Install after testing
+
+Install only after the USB test works on your hardware and after backing up
+important files. In the test session, open the installer from the launcher
+and follow the on-screen steps. Pay close attention to disk selection: an
+installation can erase the existing system and data.
+
+Because this is still a test build without validated boot, the recommended
+path is to test first on a computer or disk that can be erased.
 
 ## Included in Nelex OS 45.0
 
