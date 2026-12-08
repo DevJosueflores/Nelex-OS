@@ -152,6 +152,8 @@ Nelex-OS/
 │   └── nelex-os-desktop-menu.jpg  # Prévia do menu
 ├── .github/workflows/
 │   └── build-iso.yml          # Build automático da ISO
+├── .gitignore                 # Ignora a pasta de build e a ISO gerada
+├── LICENSE                    # Licença MIT do código do projeto
 └── README.md
 ```
 
@@ -159,6 +161,12 @@ Nelex-OS/
 
 - **GitHub:** [github.com/DevJosueflores](https://github.com/DevJosueflores)
 - **Instagram:** [@josueflores.oficial](https://instagram.com/josueflores.oficial)
+
+## 📄 Licença
+
+O código deste projeto (script de build, branding e configurações) é distribuído sob a [Licença MIT](LICENSE).
+
+O Nelex OS é um **remaster do Zorin OS 18 Core (Ubuntu 24.04 LTS)**: o sistema-base e todos os seus componentes (kernel, pacotes, temas e softwares incluídos) permanecem sob as licenças dos seus respectivos projetos e autores. As marcas Zorin OS, Ubuntu e demais marcas citadas pertencem aos seus respectivos donos. Este projeto **não tem afiliação** com o Zorin Group nem com a Canonical.
 
 ---
 
