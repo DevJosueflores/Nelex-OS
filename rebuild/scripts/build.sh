@@ -52,7 +52,7 @@ ok()   { echo "preflight ok: $1"; }
 [ -d "$OVERLAY" ] || fail "overlay missing: $OVERLAY"
 grep -q '__NELEX_OVERLAY_B64__' "$TEMPLATE" 2>/dev/null \
   || fail "template has no __NELEX_OVERLAY_B64__ placeholder"
-if python3 "$ROOT/scripts/validate.py" >/dev/null 2>&1; then
+if python3 "$ROOT/scripts/validate.py"; then
   ok "scaffold validation (scripts/validate.py)"
 else
   fail "scaffold validation failed; run: python3 scripts/validate.py"
