@@ -153,7 +153,6 @@ if [ "$CHECK_ONLY" -eq 1 ]; then
 fi
 
 # --- Build (Fedora host only; publishes nothing) ------------------------------
-mkdir -p "$OUT_DIR"
 echo "Building Nelex OS live ISO with livemedia-creator..."
 LMC_ARGS=(
   --make-iso
@@ -163,7 +162,7 @@ LMC_ARGS=(
   --releasever 45
   --volid "NELEXOS45"
   --iso-name "NelexOS-45.0-x86_64.iso"
-  --logfile "$OUT_DIR/livemedia-creator.log"
+  --logfile "$BUILD_DIR/livemedia-creator.log"
 )
 if [ "$NO_VIRT" -eq 1 ]; then
   LMC_ARGS+=(--no-virt)

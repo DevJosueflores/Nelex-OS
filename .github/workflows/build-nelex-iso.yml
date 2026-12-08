@@ -108,6 +108,7 @@ jobs:
           name: nelex-build-logs
           path: |
             rebuild/out/*.log
+            rebuild/build/*.log
             rebuild/out/anaconda/*.log
             rebuild/out/inspection.txt
             rebuild/build/nelex-os.ks
