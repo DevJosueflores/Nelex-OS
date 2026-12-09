@@ -17,12 +17,13 @@
   h1 { font-size: 3.4rem; letter-spacing: .35em; font-weight: 700; margin-top: .4em; }
   .sub { color: #5a6068; margin-top: .6em; font-size: 1.05rem; }
   form.search { margin-top: 2.2em; width: min(640px, 86vw); }
+  form.search label { display: block; margin: 0 1rem .45em; font-weight: 600; }
   form.search input {
     width: 100%; padding: .95em 1.3em; font-size: 1rem;
     border: 1px solid #d4d8de; border-radius: 999px; background: #fff;
-    box-shadow: 0 6px 24px rgba(20,24,32,.08); outline: none;
+    box-shadow: 0 6px 24px rgba(20,24,32,.08);
   }
-  form.search input:focus { border-color: #9aa3ae; }
+  form.search input:focus-visible { outline: 3px solid #243447; outline-offset: 2px; }
   .cards {
     margin-top: 2.6em; display: flex; gap: 1.2em; flex-wrap: wrap;
     justify-content: center; padding: 0 1em;
@@ -49,7 +50,8 @@
   </header>
 
   <form class="search" action="https://search.brave.com/search" method="get">
-    <input type="search" name="q" placeholder="Search the web or enter address…" autofocus>
+    <label for="web-search">Search the web</label>
+    <input id="web-search" type="search" name="q" placeholder="Search the web or enter address…" autofocus>
   </form>
 
   <nav class="cards">
