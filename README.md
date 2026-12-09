@@ -99,6 +99,23 @@ bash -n scripts/build.sh overlay/usr/bin/nelex-pentest
 O build completo é executado pelo workflow do GitHub Actions e publica apenas
 um artefato temporário de teste; ele não cria uma release estável.
 
+## Contribua com o Nelex OS
+
+As portas estão abertas: qualquer pessoa pode fazer fork e abrir um pull
+request sem autorização prévia; o merge depende da revisão e aprovação do
+mantenedor.
+
+- Leia o [guia de contribuição](CONTRIBUTING.md).
+- Escolha uma issue
+  [`help wanted`](https://github.com/DevJosueflores/Nelex-OS/issues?q=is%3Aissue+is%3Aopen+label%3A%22help+wanted%22)
+  ou
+  [`good first issue`](https://github.com/DevJosueflores/Nelex-OS/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22).
+- Converse nas
+  [Discussions](https://github.com/DevJosueflores/Nelex-OS/discussions).
+- Ajude com teste de boot, screenshots reais, wallpapers, ícones/tema,
+  documentação, acessibilidade, hardware e área de pentest.
+
+
 ---
 
 # Nelex OS 45.0 — English
@@ -172,3 +189,18 @@ path is to test first on a computer or disk that can be erased.
   are installed on demand.
 - Complete image definition in this repository: kickstart, identity overlay,
   build scripts, and validation.
+
+## Contribute to Nelex OS
+
+The doors are open: anyone can fork the repository and open a pull request
+without prior authorization; merging requires maintainer review and approval.
+
+- Read the [contributing guide](CONTRIBUTING.md).
+- Pick a
+  [`help wanted`](https://github.com/DevJosueflores/Nelex-OS/issues?q=is%3Aissue+is%3Aopen+label%3A%22help+wanted%22)
+  or
+  [`good first issue`](https://github.com/DevJosueflores/Nelex-OS/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22).
+- Join the
+  [Discussions](https://github.com/DevJosueflores/Nelex-OS/discussions).
+- Help with boot testing, real screenshots, wallpapers, icons/theme,
+  documentation, accessibility, hardware, and the pentest area.

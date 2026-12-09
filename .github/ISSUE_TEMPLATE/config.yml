@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Discussions / Discussões
+    url: https://github.com/DevJosueflores/Nelex-OS/discussions
+    about: Ideias, dúvidas e conversa com a comunidade / Ideas, questions, and community conversation
+  - name: Contributing guide / Guia de contribuição
+    url: https://github.com/DevJosueflores/Nelex-OS/blob/main/CONTRIBUTING.md
+    about: Como começar a contribuir / How to start contributing
